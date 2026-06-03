@@ -1,0 +1,3 @@
+include README.md
+recursive-include user_growth_insights *.json *.js *.css *.py
+recursive-include user_growth_insights *.html

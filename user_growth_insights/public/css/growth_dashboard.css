@@ -1,0 +1,1574 @@
+.page-user-growth-dashboard .layout-main-section {
+    padding: 0;
+    background: transparent;
+    overflow-x: hidden;
+}
+
+#page-user-growth-dashboard .layout-main-section,
+.page-user-growth-dashboard .layout-main-section {
+    padding: 0;
+    background: transparent;
+    overflow-x: hidden;
+}
+
+#page-user-growth-dashboard .page-body,
+.page-user-growth-dashboard .page-head,
+.page-user-growth-dashboard .page-body {
+    background: #f7f9fc;
+}
+
+#page-user-growth-dashboard .page-form,
+.page-user-growth-dashboard .page-form {
+    display: none;
+}
+
+#page-user-growth-dashboard > .page-head,
+.page-user-growth-dashboard .page-head {
+    display: none;
+}
+
+#page-user-growth-dashboard .layout-main-section-wrapper,
+.page-user-growth-dashboard .layout-main-section-wrapper {
+    margin-top: 0;
+}
+
+.ugi-public-body {
+    margin: 0;
+    height: 100vh;
+    background: #f7f9fc;
+    overflow: hidden;
+}
+
+.ugi-public-root .ugi-screen {
+    min-height: 100dvh;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public {
+    box-sizing: border-box;
+    height: 100vh;
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    padding: 18px 20px 28px;
+}
+
+.ugi-screen {
+    --bg: #f7f9fc;
+    --surface: #ffffff;
+    --surface-subtle: #f9fafb;
+    --surface-tint: #f1f6ff;
+    --line: #e5eaf2;
+    --line-strong: #d8e0ec;
+    --text: #172033;
+    --text-muted: #667085;
+    --text-faint: #98a2b3;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --positive: #16a34a;
+    --positive-soft: #dcfce7;
+    --negative: #dc2626;
+    --negative-soft: #fee2e2;
+    --warning: #d97706;
+    --warning-soft: #fef3c7;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    --shadow-soft: 0 4px 14px rgba(15, 23, 42, 0.04);
+    --ease-out-heavy: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring-soft: cubic-bezier(0.32, 0.72, 0, 1);
+    position: relative;
+    min-height: 100dvh;
+    padding: 18px 16px 28px;
+    overflow: visible;
+    color: var(--text);
+    background:
+        linear-gradient(180deg, rgba(37, 99, 235, 0.04), rgba(247, 249, 252, 0) 280px),
+        var(--bg);
+    font-family: "Satoshi", "Geist", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Desk 页面：居中布局，最大宽度 1280px */
+.ugi-screen-desk {
+    width: min(100%, 1280px);
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* 投屏页面：全屏布局 */
+.ugi-screen-public {
+    width: 100%;
+    max-width: none;
+    padding: 18px 20px 28px;
+}
+
+.ugi-screen,
+.ugi-screen * {
+    box-sizing: border-box;
+}
+
+.ugi-noise {
+    display: none;
+}
+
+.ugi-status-island,
+.ugi-workbench-nav,
+.ugi-layout {
+    position: relative;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.ugi-workbench-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ugi-nav-card {
+    min-height: 72px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 14px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: var(--shadow-soft);
+    text-align: left;
+    cursor: pointer;
+    transition:
+        transform 200ms var(--ease-spring-soft),
+        border-color 180ms var(--ease-out-heavy),
+        background 180ms var(--ease-out-heavy);
+}
+
+.ugi-nav-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(37, 99, 235, 0.34);
+    background: #fff;
+}
+
+.ugi-nav-card:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.18);
+    outline-offset: 2px;
+}
+
+.ugi-nav-card span,
+.ugi-nav-card small {
+    display: block;
+}
+
+.ugi-nav-card span {
+    font-size: 14px;
+    font-weight: 720;
+}
+
+.ugi-nav-card small {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.ugi-screen-public .ugi-workbench-nav {
+    display: none;
+}
+
+.ugi-status-island {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(10px);
+}
+
+.ugi-kicker {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 9px;
+    border-radius: 999px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0;
+}
+
+.ugi-status-island h1 {
+    margin: 8px 0 0;
+    color: var(--text);
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: 720;
+    letter-spacing: 0;
+}
+
+.ugi-status-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ugi-status-meta span,
+.ugi-action {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0 12px;
+    color: var(--text-muted);
+    background: var(--surface);
+    font-size: 12px;
+    line-height: 1;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.ugi-status-meta [data-field="health"] {
+    color: var(--positive);
+    border-color: rgba(22, 163, 74, 0.18);
+    background: var(--positive-soft);
+    font-weight: 650;
+}
+
+.ugi-action {
+    color: var(--text);
+    cursor: pointer;
+    transition:
+        transform 180ms var(--ease-spring-soft),
+        border-color 180ms var(--ease-out-heavy),
+        color 180ms var(--ease-out-heavy),
+        background 180ms var(--ease-out-heavy);
+}
+
+.ugi-action:hover {
+    border-color: rgba(37, 99, 235, 0.36);
+    color: var(--accent);
+    background: #f8fbff;
+}
+
+.ugi-action:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.18);
+    outline-offset: 2px;
+}
+
+.ugi-action:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.ugi-layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto minmax(400px, auto) minmax(240px, auto) minmax(220px, auto);
+    grid-auto-rows: minmax(180px, auto);
+    gap: 12px;
+    margin-top: 12px;
+    align-items: stretch;
+}
+
+.ugi-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+    transition:
+        transform 220ms var(--ease-out-heavy),
+        box-shadow 220ms var(--ease-out-heavy),
+        border-color 220ms var(--ease-out-heavy);
+}
+
+.ugi-chart-viewport {
+    display: flex;
+    width: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    padding: 0;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.ugi-chart-viewport::-webkit-scrollbar {
+    height: 8px;
+}
+
+.ugi-chart-viewport::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ugi-chart-viewport::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #cbd5e1;
+}
+
+.ugi-panel:hover {
+    transform: translateY(-1px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+}
+
+/* Row 1: KPI 面板横跨全宽 */
+.ugi-kpi-panel {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+/* Row 2: 增长趋势图（8列）+ 关注事项（4列） */
+.ugi-trend-panel {
+    grid-column: 1 / 9;
+    grid-row: 2;
+    min-height: 400px;
+}
+
+.ugi-trend-panel .ugi-chart-viewport {
+    flex: 1;
+    min-height: 0;
+}
+
+.ugi-risk-panel {
+    grid-column: 9 / -1;
+    grid-row: 2;
+}
+
+/* Row 3: 城市分布（4列）+ 区域表现（4列）+ 套餐结构（4列） */
+.ugi-map-panel {
+    grid-column: 1 / 5;
+    grid-row: 3;
+}
+
+.ugi-region-panel {
+    grid-column: 5 / 9;
+    grid-row: 3;
+}
+
+.ugi-mix-panel {
+    grid-column: 9 / -1;
+    grid-row: 3;
+}
+
+/* Row 4: 渠道效率（8列）+ 流失归因（4列） */
+.ugi-channel-panel {
+    grid-column: 1 / 9;
+    grid-row: 4;
+}
+
+.ugi-operations-panel {
+    grid-column: 9 / -1;
+    grid-row: 4;
+}
+
+.ugi-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+}
+
+.ugi-section-head span {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ugi-section-head small {
+    color: var(--text-faint);
+    font-size: 12px;
+}
+
+.ugi-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ugi-metric {
+    position: relative;
+    min-height: 98px;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background:
+        linear-gradient(180deg, rgba(37, 99, 235, 0.035), transparent 54%),
+        var(--surface-subtle);
+    overflow: hidden;
+}
+
+.ugi-metric span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 560;
+}
+
+.ugi-metric strong {
+    display: block;
+    margin-top: 12px;
+    color: var(--text);
+    font-family: "Geist Mono", "JetBrains Mono", "SF Mono", Consolas, monospace;
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1;
+    font-weight: 760;
+    letter-spacing: 0;
+    transition: opacity 240ms var(--ease-out-heavy), transform 240ms var(--ease-out-heavy);
+}
+
+.ugi-metric strong.is-updating {
+    opacity: 0.7;
+    transform: translateY(-2px);
+}
+
+.ugi-pulse-bars {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: 7px;
+    min-width: 0;
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+    flex: 1 1 auto;
+    align-items: stretch;
+    padding: 10px 0 4px;
+    overflow: visible;
+}
+
+.ugi-pulse-bars > svg,
+.ugi-pulse-bars .ugi-net-line {
+    display: none !important;
+}
+
+.ugi-pulse {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 7px;
+    min-width: 28px;
+    min-height: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: motion-enter 520ms var(--ease-out-heavy) forwards;
+    animation-delay: calc(var(--i) * 24ms);
+}
+
+.ugi-pulse-axis {
+    position: relative;
+    min-height: 0;
+    height: 100%;
+    border-left: 1px solid #eef2f7;
+    border-bottom: 1px solid #f1f5f9;
+    background:
+        linear-gradient(180deg, transparent 0 24%, rgba(241, 245, 249, 0.72) 24% calc(24% + 1px), transparent calc(24% + 1px)),
+        linear-gradient(180deg, transparent 0 76%, rgba(241, 245, 249, 0.72) 76% calc(76% + 1px), transparent calc(76% + 1px));
+}
+
+.ugi-pulse-axis::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: #e8edf5;
+}
+
+.ugi-pulse-axis span {
+    position: absolute;
+    left: 50%;
+    width: clamp(6px, 1.15vw, 12px);
+    border-radius: 999px;
+    transform: translateX(-50%);
+    transform-origin: center bottom;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.72) inset;
+}
+
+.ugi-pulse-new {
+    bottom: 50%;
+    margin-left: 0;
+    background: linear-gradient(180deg, #4ade80, var(--positive));
+}
+
+.ugi-pulse-churn {
+    top: 50%;
+    margin-left: 0;
+    background: linear-gradient(180deg, var(--negative), #f87171);
+}
+
+.ugi-pulse strong,
+.ugi-pulse small {
+    display: block;
+    text-align: center;
+    font-family: "Geist Mono", "JetBrains Mono", "SF Mono", Consolas, monospace;
+}
+
+.ugi-pulse strong {
+    color: var(--positive);
+    font-size: 12px;
+    font-weight: 720;
+}
+
+.ugi-pulse strong.is-negative {
+    color: var(--negative);
+}
+
+.ugi-pulse small {
+    color: var(--text-faint);
+    font-size: 11px;
+}
+
+.ugi-chart-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.ugi-chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ugi-chart-legend i {
+    width: 14px;
+    height: 7px;
+    border-radius: 999px;
+}
+
+.ugi-chart-legend .is-new {
+    background: var(--positive);
+}
+
+.ugi-chart-legend .is-churn {
+    background: var(--negative);
+}
+
+.ugi-chart-legend .is-net {
+    background: var(--accent);
+}
+
+.ugi-bars,
+.ugi-rank-list,
+.ugi-risk-list,
+.ugi-event-list {
+    display: grid;
+    gap: 10px;
+}
+
+.ugi-subhead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+.ugi-subhead span {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ugi-subhead small {
+    color: var(--text-faint);
+    font-size: 11px;
+}
+
+.ugi-ops-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+    gap: 18px;
+}
+
+.ugi-bar-row {
+    display: grid;
+    grid-template-columns: 112px 1fr 58px;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: motion-enter 420ms var(--ease-out-heavy) forwards;
+    animation-delay: calc(var(--i) * 30ms);
+}
+
+.ugi-bar-row span,
+.ugi-rank strong,
+.ugi-event strong {
+    overflow: hidden;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 620;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ugi-bar-row div {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #edf2f7;
+}
+
+.ugi-bar-row i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #86efac, var(--positive));
+}
+
+.ugi-bar-row i.is-negative {
+    background: linear-gradient(90deg, #fca5a5, var(--negative));
+    box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+}
+
+/* 渠道效率使用琥珀金渐变 */
+.ugi-channel-panel .ugi-bar-row i {
+    background: linear-gradient(90deg, #fbbf24, var(--accent));
+    box-shadow: 0 2px 4px rgba(217, 119, 6, 0.25);
+}
+
+/* 流失归因使用红色渐变 */
+.ugi-operations-panel .ugi-bar-row i {
+    background: linear-gradient(90deg, #fca5a5, var(--negative));
+    box-shadow: 0 2px 4px rgba(220, 38, 38, 0.25);
+}
+
+.ugi-bar-row em,
+.ugi-rank em {
+    color: var(--text-muted);
+    font-family: "Geist Mono", "JetBrains Mono", "SF Mono", Consolas, monospace;
+    font-size: 12px;
+    font-style: normal;
+    text-align: right;
+}
+
+.ugi-rank,
+.ugi-event {
+    display: grid;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(8px);
+    animation: motion-enter 420ms var(--ease-out-heavy) forwards;
+    animation-delay: calc(var(--i) * 30ms);
+}
+
+.ugi-rank:last-child,
+.ugi-event:last-child {
+    border-bottom: 0;
+}
+
+.ugi-rank {
+    grid-template-columns: 34px 1fr auto;
+}
+
+.ugi-rank span {
+    color: var(--text-faint);
+    font-family: "Geist Mono", "JetBrains Mono", "SF Mono", Consolas, monospace;
+    font-size: 11px;
+}
+
+.ugi-risk {
+    border: 1px solid rgba(217, 119, 6, 0.2);
+    border-left: 3px solid var(--warning);
+    border-radius: 9px;
+    padding: 12px 13px;
+    background: linear-gradient(180deg, rgba(254, 243, 199, 0.44), #fff);
+    opacity: 0;
+    transform: translateY(8px);
+    animation: motion-enter 440ms var(--ease-out-heavy) forwards;
+    animation-delay: calc(var(--i) * 36ms);
+}
+
+.ugi-risk.is-negative {
+    border-color: rgba(220, 38, 38, 0.18);
+    border-left-color: var(--negative);
+    background: linear-gradient(180deg, rgba(254, 226, 226, 0.48), #fff);
+}
+
+.ugi-risk.is-positive {
+    border-color: rgba(22, 163, 74, 0.18);
+    border-left-color: var(--positive);
+    background: linear-gradient(180deg, rgba(220, 252, 231, 0.5), #fff);
+}
+
+.ugi-risk strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ugi-risk p {
+    margin: 7px 0 5px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.ugi-risk small {
+    color: var(--text-faint);
+    font-size: 12px;
+}
+
+.ugi-event {
+    grid-template-columns: 94px minmax(130px, 1fr) 68px minmax(160px, 0.9fr);
+}
+
+.ugi-event span,
+.ugi-event small {
+    color: var(--text-faint);
+    font-size: 12px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ugi-event em {
+    justify-self: start;
+    min-width: 44px;
+    border-radius: 999px;
+    padding: 4px 8px;
+    color: var(--positive);
+    background: var(--positive-soft);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 650;
+    text-align: center;
+}
+
+.ugi-event.is-churn em {
+    color: var(--negative);
+    background: var(--negative-soft);
+}
+
+.ugi-empty,
+.ugi-inline-error {
+    border: 1px dashed var(--line-strong);
+    border-radius: 9px;
+    padding: 16px;
+    color: var(--text-muted);
+    background: var(--surface-subtle);
+    font-size: 13px;
+}
+
+.ugi-inline-error {
+    border-color: rgba(220, 38, 38, 0.32);
+    color: #991b1b;
+    background: var(--negative-soft);
+}
+
+.ugi-screen.is-syncing .ugi-status-island {
+    border-color: rgba(37, 99, 235, 0.32);
+}
+
+.ugi-screen.is-syncing [data-field="health"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: rgba(37, 99, 235, 0.18);
+}
+
+.motion-enter {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: motion-enter 560ms var(--ease-out-heavy) forwards;
+    animation-delay: calc(var(--i) * 55ms);
+}
+
+@keyframes motion-enter {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1180px) {
+    .ugi-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+    }
+
+    .ugi-trend-panel,
+    .ugi-risk-panel,
+    .ugi-map-panel,
+    .ugi-region-panel,
+    .ugi-mix-panel,
+    .ugi-channel-panel,
+    .ugi-events-panel,
+    .ugi-operations-panel {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .ugi-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ugi-pulse-bars {
+        gap: 6px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ugi-screen {
+        min-height: 100dvh;
+        padding: 12px;
+    }
+
+    .ugi-status-island {
+        display: block;
+        padding: 16px;
+    }
+
+    .ugi-status-island h1 {
+        font-size: 21px;
+    }
+
+    .ugi-status-meta {
+        justify-content: flex-start;
+        margin-top: 12px;
+    }
+
+    .ugi-workbench-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .ugi-layout,
+    .ugi-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ugi-panel {
+        padding: 14px;
+    }
+
+    .ugi-pulse-bars {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 4px;
+        min-height: 268px;
+        min-width: 0;
+    }
+
+    .ugi-pulse {
+        grid-template-rows: 198px auto auto;
+        min-width: 0;
+    }
+
+    .ugi-pulse-axis {
+        min-height: 198px;
+    }
+
+    .ugi-pulse strong {
+        font-size: 11px;
+    }
+
+    .ugi-pulse small {
+        font-size: 10px;
+    }
+
+    .ugi-event,
+    .ugi-bar-row,
+    .ugi-ops-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ugi-bar-row em {
+        text-align: left;
+    }
+}
+
+.ugi-screen-public {
+    max-width: 1440px;
+}
+
+.ugi-public-body {
+    overflow: hidden;
+}
+
+.ugi-public-root {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.ugi-screen-public {
+    height: 100vh;
+    min-height: 0;
+    padding: 8px 12px;
+    overflow: hidden;
+}
+
+.ugi-screen-public .ugi-status-island {
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    padding: 8px 12px;
+}
+
+.ugi-screen-public .ugi-status-island h1 {
+    margin-top: 4px;
+    font-size: 20px;
+}
+
+.ugi-screen-public .ugi-kicker {
+    min-height: 20px;
+    font-size: 11px;
+}
+
+.ugi-screen-public .ugi-status-meta {
+    margin-top: 0;
+}
+
+.ugi-screen-public .ugi-layout {
+    height: calc(100vh - 74px);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 82px minmax(230px, 1.18fr) minmax(134px, 0.72fr) minmax(116px, 0.62fr);
+    grid-auto-rows: minmax(0, auto);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ugi-screen-public .ugi-panel {
+    min-height: 0;
+    padding: 12px 14px;
+    overflow: hidden;
+}
+
+.ugi-screen-public .ugi-section-head {
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+}
+
+.ugi-screen-public .ugi-kpi-panel {
+    grid-column: 1 / -1;
+}
+
+.ugi-screen-public .ugi-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ugi-screen-public .ugi-metric {
+    min-height: 54px;
+    padding: 9px 12px;
+}
+
+.ugi-screen-public .ugi-metric strong {
+    margin-top: 5px;
+    font-size: clamp(21px, 2vw, 28px);
+}
+
+.ugi-screen-public .ugi-trend-panel {
+    grid-column: 1 / 9;
+    grid-row: 2;
+}
+
+.ugi-screen-public .ugi-risk-panel {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    align-self: start;
+    height: calc(50% - 5px);
+    overflow-y: auto;
+}
+
+.ugi-screen-public .ugi-industry-panel {
+    display: flex;
+    grid-column: 9 / -1;
+    grid-row: 2;
+    align-self: end;
+    height: calc(50% - 5px);
+    overflow-y: auto;
+}
+
+.ugi-screen-public .ugi-map-panel {
+    grid-column: 1 / 5;
+    grid-row: 3;
+}
+
+.ugi-screen-public .ugi-mix-panel {
+    grid-column: 9 / -1;
+    grid-row: 3;
+}
+
+.ugi-screen-public .ugi-region-panel {
+    grid-column: 5 / 9;
+    grid-row: 3;
+}
+
+.ugi-screen-public .ugi-channel-panel {
+    grid-column: 1 / 9;
+    grid-row: 4;
+}
+
+.ugi-screen-public .ugi-operations-panel {
+    grid-column: 9 / -1;
+    grid-row: 4;
+}
+
+.ugi-screen-public .ugi-pulse-bars {
+    min-height: 0;
+    height: 100%;
+    padding-top: 6px;
+}
+
+.ugi-screen-public .ugi-pulse {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 4px;
+}
+
+.ugi-screen-public .ugi-pulse-axis {
+    min-height: 0;
+    height: 100%;
+}
+
+.ugi-screen-public .ugi-chart-legend {
+    margin-top: 0;
+}
+
+.ugi-screen-public .ugi-risk {
+    padding: 8px 10px;
+}
+
+.ugi-screen-public .ugi-risk p {
+    margin: 4px 0 3px;
+    line-height: 1.35;
+}
+
+.ugi-screen-public .ugi-risk small {
+    display: none;
+}
+
+.ugi-screen-public .ugi-risk-list {
+    gap: 7px;
+}
+
+.ugi-screen-public .ugi-risk-list .ugi-risk:nth-child(n+3),
+.ugi-screen-public .ugi-rank-list .ugi-rank:nth-child(n+5),
+.ugi-screen-public .ugi-bars .ugi-bar-row:nth-child(n+5),
+.ugi-screen-public .ugi-event-list .ugi-event:nth-child(n+5) {
+    display: none;
+}
+
+.ugi-screen-public .ugi-rank,
+.ugi-screen-public .ugi-event {
+    padding: 5px 0;
+}
+
+.ugi-screen-public .ugi-bar-row {
+    gap: 8px;
+}
+
+.ugi-screen-public .ugi-donut-wrap {
+    min-height: 118px;
+    grid-template-columns: 116px 1fr;
+}
+
+.ugi-screen-public .ugi-donut {
+    width: 116px;
+}
+
+.ugi-screen-public .ugi-region-map {
+    min-height: 110px;
+}
+
+.ugi-screen-public .ugi-region-bubble {
+    width: calc(var(--size) * 0.82);
+    height: calc(var(--size) * 0.82);
+}
+
+.ugi-region-map {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    min-height: 190px;
+    align-items: center;
+}
+
+.ugi-region-bubble {
+    width: var(--size);
+    height: var(--size);
+    max-width: 100%;
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    border: 1px solid rgba(22, 163, 74, 0.22);
+    border-radius: 999px;
+    color: var(--positive);
+    background: radial-gradient(circle at 35% 28%, #fff, var(--positive-soft));
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.94);
+    animation: motion-enter 520ms var(--ease-out-heavy) forwards;
+    animation-delay: calc(var(--i) * 46ms);
+}
+
+.ugi-region-bubble.is-negative {
+    border-color: rgba(220, 38, 38, 0.22);
+    color: var(--negative);
+    background: radial-gradient(circle at 35% 28%, #fff, var(--negative-soft));
+}
+
+.ugi-region-bubble strong,
+.ugi-region-bubble span {
+    display: block;
+}
+
+.ugi-region-bubble strong {
+    font-size: 13px;
+    font-weight: 740;
+}
+
+.ugi-region-bubble span {
+    margin-top: 3px;
+    font-family: "Geist Mono", "JetBrains Mono", "SF Mono", Consolas, monospace;
+    font-size: 12px;
+}
+
+.ugi-donut-wrap {
+    display: grid;
+    grid-template-columns: minmax(132px, 0.42fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 14px;
+    min-height: 180px;
+}
+
+.ugi-donut {
+    position: relative;
+    width: min(100%, 152px);
+    aspect-ratio: 1;
+    align-self: center;
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    border-radius: 999px;
+    background:
+        radial-gradient(circle, var(--surface) 0 42%, transparent 43%),
+        conic-gradient(var(--donut, #e5eaf2 0 100%));
+    box-shadow:
+        inset 0 0 0 1px rgba(15, 23, 42, 0.06),
+        0 18px 38px rgba(15, 23, 42, 0.08);
+}
+
+.ugi-donut::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    pointer-events: none;
+}
+
+.ugi-donut strong,
+.ugi-donut span,
+.ugi-donut small {
+    position: relative;
+    z-index: 1;
+    max-width: 86px;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ugi-donut strong {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 680;
+}
+
+.ugi-donut span {
+    margin-top: 2px;
+    color: var(--text);
+    font-family: "Geist Mono", "JetBrains Mono", "SF Mono", Consolas, monospace;
+    font-size: 24px;
+    font-weight: 760;
+    line-height: 1;
+}
+
+.ugi-donut small {
+    margin-top: 4px;
+    color: var(--text-faint);
+    font-size: 10px;
+}
+
+.ugi-donut-list {
+    display: grid;
+    gap: 8px;
+    align-content: center;
+    min-width: 0;
+}
+
+.ugi-mix-row {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) 46px;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-muted);
+    font-size: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: motion-enter 420ms var(--ease-out-heavy) forwards;
+    animation-delay: calc(var(--i) * 36ms);
+}
+
+.ugi-mix-row:last-child {
+    border-bottom: 0;
+}
+
+.ugi-mix-row i {
+    width: 10px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--color);
+}
+
+.ugi-mix-row div {
+    min-width: 0;
+}
+
+.ugi-mix-row span,
+.ugi-mix-row b,
+.ugi-mix-row strong {
+    display: block;
+}
+
+.ugi-mix-row span {
+    color: var(--text);
+    font-weight: 680;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ugi-mix-row b,
+.ugi-mix-row strong {
+    font-family: "Geist Mono", "JetBrains Mono", "SF Mono", Consolas, monospace;
+    font-weight: 680;
+}
+
+.ugi-mix-row b {
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.ugi-mix-row strong {
+    color: var(--text);
+    text-align: right;
+    font-size: 12px;
+}
+
+.ugi-mix-track {
+    height: 4px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: #eef2f7;
+    overflow: hidden;
+}
+
+.ugi-mix-track em {
+    display: block;
+    width: var(--share);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color);
+}
+
+@media (max-width: 1180px) {
+    .ugi-donut-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .ugi-screen-public .ugi-layout {
+        grid-template-columns: minmax(0, 1.32fr) minmax(220px, 0.68fr);
+    }
+
+    .ugi-screen-public .ugi-donut-wrap {
+        grid-template-columns: 100px 1fr;
+        gap: 10px;
+    }
+
+    .ugi-screen-public .ugi-donut {
+        width: 100px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-status-island {
+    display: flex !important;
+    align-items: center;
+    min-height: 0;
+    height: 66px;
+    padding: 8px 14px;
+    overflow: hidden;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-status-meta {
+    margin-top: 0;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-status-island h1 {
+    margin-top: 3px;
+    font-size: 20px;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-kicker {
+    min-height: 18px;
+    font-size: 10px;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-status-meta span,
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-action {
+    min-height: 28px;
+    padding: 0 10px;
+    font-size: 11px;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-layout {
+    height: calc(100vh - 98px);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto minmax(320px, 1.2fr) minmax(200px, 0.8fr) minmax(200px, 0.7fr);
+    gap: 10px;
+    margin-top: 10px;
+    align-items: stretch;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-panel {
+    padding: 10px 12px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-section-head {
+    margin-bottom: 7px;
+    padding-bottom: 6px;
+    flex-shrink: 0;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-kpi-panel {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-kpi-grid {
+    height: calc(100% - 32px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-metric {
+    min-height: 0;
+    padding: 8px 12px;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-metric strong {
+    margin-top: 6px;
+    font-size: clamp(18px, 2vw, 32px);
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* 主视觉区：趋势图占据左侧8列 */
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-trend-panel {
+    grid-column: 1 / 9;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-trend-panel .ugi-section-head {
+    flex-shrink: 0;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-trend-panel .ugi-chart-viewport {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+    padding: 0;
+}
+
+/* 右侧边栏：关注事项占据右侧4列上半部分 */
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-risk-panel {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    align-self: start;
+    height: calc(50% - 5px);
+    overflow-y: auto;
+}
+
+/* 行业分布占据右侧4列下半部分 */
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-industry-panel {
+    display: flex;
+    grid-column: 9 / -1;
+    grid-row: 2;
+    align-self: end;
+    height: calc(50% - 5px);
+    overflow-y: auto;
+}
+
+/* 中间层：三个并列面板 */
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-map-panel {
+    grid-column: 1 / 5;
+    grid-row: 3;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-region-panel {
+    grid-column: 5 / 9;
+    grid-row: 3;
+    overflow-y: auto;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-mix-panel {
+    grid-column: 9 / -1;
+    grid-row: 3;
+}
+
+/* 底部层：获客渠道和流失归因都在右侧，左侧留给其他内容 */
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-channel-panel {
+    grid-column: 1 / 9;
+    grid-row: 4;
+    overflow-y: auto;
+    max-height: 100%;
+}
+
+/* 流失归因也在右侧，与渠道上下排列 */
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-operations-panel {
+    grid-column: 9 / -1;
+    grid-row: 4;
+    overflow-y: auto;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-pulse-bars {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    padding-top: 6px;
+    align-items: stretch;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+/* 确保其他面板内容区域可滚动 */
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-bars,
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-risk-list,
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-region-map {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* 优化滚动条样式 */
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-bars::-webkit-scrollbar,
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-risk-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-bars::-webkit-scrollbar-track,
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-risk-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-bars::-webkit-scrollbar-thumb,
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-risk-list::-webkit-scrollbar-thumb {
+    background: rgba(203, 213, 225, 0.5);
+    border-radius: 999px;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-bars::-webkit-scrollbar-thumb:hover,
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-risk-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(203, 213, 225, 0.8);
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-donut-wrap {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(150px, 0.36fr) minmax(0, 1fr);
+    gap: 18px;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-pulse {
+    grid-template-rows: 1fr auto auto;
+    min-height: 0;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-pulse-axis {
+    min-height: 0;
+    height: 100%;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-risk-list {
+    gap: 8px;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-risk {
+    padding: 10px 12px;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-risk small {
+    display: block;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-region-map {
+    min-height: 128px;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-region-bubble {
+    width: calc(var(--size) * 0.9);
+    height: calc(var(--size) * 0.9);
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-donut {
+    width: min(150px, 100%);
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-donut-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+}
+
+.ugi-public-root .ugi-screen.ugi-screen-public .ugi-mix-row {
+    min-height: 56px;
+    padding: 6px 0;
+}

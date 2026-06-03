@@ -1,0 +1,25 @@
+[project]
+name = "user_growth_insights"
+version = "0.1.0"
+description = "Frappe app for user service lifecycle, growth reporting, and executive dashboard."
+authors = [
+    { name = "Codex", email = "codex@example.com" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.dev-dependencies]
+
+[tool.frappe]
+app_name = "user_growth_insights"
+app_title = "User Growth Insights"
+app_publisher = "Codex"
+app_description = "User service lifecycle records, growth analytics report, and executive dashboard."
+app_email = "codex@example.com"
+app_license = "mit"

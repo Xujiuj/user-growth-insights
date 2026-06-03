@@ -1,0 +1,3 @@
+user_growth_insights.patches.v1_0.seed_mock_lifecycle_data
+user_growth_insights.patches.v1_0.add_lifecycle_indexes
+user_growth_insights.patches.v1_0.localize_lifecycle_demo_values

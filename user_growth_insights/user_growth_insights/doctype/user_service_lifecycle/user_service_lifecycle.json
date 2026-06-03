@@ -1,0 +1,298 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "format:USL-{YYYY}-{#####}",
+  "creation": "2026-06-03 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "event_section",
+    "tenant_id",
+    "event_type",
+    "event_business_key",
+    "event_date",
+    "customer_section",
+    "customer_id",
+    "customer_name",
+    "service_relation_key",
+    "geography_section",
+    "region",
+    "city",
+    "business_section",
+    "service_code",
+    "plan",
+    "channel",
+    "industry",
+    "mrr",
+    "seat_count",
+    "loss_section",
+    "loss_reason",
+    "governance_section",
+    "environment",
+    "data_source",
+    "mock_batch_id",
+    "metric_version",
+    "operations_section",
+    "service_owner",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "event_section",
+      "fieldtype": "Section Break",
+      "label": "事件信息"
+    },
+    {
+      "default": "default",
+      "fieldname": "tenant_id",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "租户",
+      "reqd": 1
+    },
+    {
+      "fieldname": "event_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "事件类型",
+      "options": "\n开通\n流失\n重新开通\n续约\n升级\n降级",
+      "reqd": 1
+    },
+    {
+      "fieldname": "event_business_key",
+      "fieldtype": "Data",
+      "in_standard_filter": 1,
+      "label": "业务唯一键",
+      "read_only": 1,
+      "unique": 1
+    },
+    {
+      "default": "Today",
+      "fieldname": "event_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "发生日期",
+      "reqd": 1
+    },
+    {
+      "fieldname": "customer_section",
+      "fieldtype": "Section Break",
+      "label": "客户信息"
+    },
+    {
+      "fieldname": "customer_id",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "客户编号",
+      "reqd": 1
+    },
+    {
+      "fieldname": "customer_name",
+      "fieldtype": "Data",
+      "in_global_search": 1,
+      "in_list_view": 1,
+      "label": "客户名称",
+      "reqd": 1
+    },
+    {
+      "fieldname": "service_relation_key",
+      "fieldtype": "Data",
+      "in_standard_filter": 1,
+      "label": "服务关系键",
+      "reqd": 1
+    },
+    {
+      "fieldname": "geography_section",
+      "fieldtype": "Section Break",
+      "label": "区域信息"
+    },
+    {
+      "fieldname": "region",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "区域",
+      "options": "\n华东\n华北\n华南\n西南\n华中\n西北",
+      "reqd": 1
+    },
+    {
+      "fieldname": "city",
+      "fieldtype": "Data",
+      "in_standard_filter": 1,
+      "label": "城市",
+      "reqd": 1
+    },
+    {
+      "fieldname": "business_section",
+      "fieldtype": "Section Break",
+      "label": "业务信息"
+    },
+    {
+      "default": "UGI",
+      "fieldname": "service_code",
+      "fieldtype": "Data",
+      "in_standard_filter": 1,
+      "label": "服务编码",
+      "reqd": 1
+    },
+    {
+      "fieldname": "plan",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "套餐",
+      "options": "\n基础版\n增长版\n商业版\n企业版",
+      "reqd": 1
+    },
+    {
+      "fieldname": "channel",
+      "fieldtype": "Select",
+      "in_standard_filter": 1,
+      "label": "渠道",
+      "options": "\n官网线索\n销售拓展\n渠道伙伴\n市场活动\n内容转化\n客户转介绍",
+      "reqd": 1
+    },
+    {
+      "fieldname": "industry",
+      "fieldtype": "Select",
+      "in_standard_filter": 1,
+      "label": "行业",
+      "options": "\n教育\n制造\n零售\n金融\n医疗健康\n企业服务\n政府与公共事业",
+      "reqd": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "mrr",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "MRR 变化",
+      "reqd": 1
+    },
+    {
+      "default": "1",
+      "fieldname": "seat_count",
+      "fieldtype": "Int",
+      "label": "席位变化",
+      "reqd": 1
+    },
+    {
+      "depends_on": "eval:doc.event_type=='流失'",
+      "fieldname": "loss_section",
+      "fieldtype": "Section Break",
+      "label": "流失信息"
+    },
+    {
+      "depends_on": "eval:doc.event_type=='流失'",
+      "fieldname": "loss_reason",
+      "fieldtype": "Select",
+      "in_standard_filter": 1,
+      "label": "流失原因",
+      "mandatory_depends_on": "eval:doc.event_type=='流失'",
+      "options": "\n价格敏感\n需求变化\n迁移竞品\n服务体验\n项目结束\n预算冻结"
+    },
+    {
+      "fieldname": "governance_section",
+      "fieldtype": "Section Break",
+      "label": "数据治理"
+    },
+    {
+      "default": "production",
+      "fieldname": "environment",
+      "fieldtype": "Select",
+      "in_standard_filter": 1,
+      "label": "环境",
+      "options": "production\ndemo\ntest",
+      "reqd": 1
+    },
+    {
+      "default": "production",
+      "fieldname": "data_source",
+      "fieldtype": "Select",
+      "in_standard_filter": 1,
+      "label": "数据来源",
+      "options": "production\nmock\nimport",
+      "reqd": 1
+    },
+    {
+      "fieldname": "mock_batch_id",
+      "fieldtype": "Data",
+      "in_standard_filter": 1,
+      "label": "样本批次"
+    },
+    {
+      "default": "v1",
+      "fieldname": "metric_version",
+      "fieldtype": "Data",
+      "in_standard_filter": 1,
+      "label": "指标版本",
+      "reqd": 1
+    },
+    {
+      "fieldname": "operations_section",
+      "fieldtype": "Section Break",
+      "label": "运营信息"
+    },
+    {
+      "fieldname": "service_owner",
+      "fieldtype": "Link",
+      "label": "服务负责人",
+      "options": "User"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Small Text",
+      "label": "备注"
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "links": [],
+  "modified": "2026-06-03 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "User Growth Insights",
+  "name": "User Service Lifecycle",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Sales Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Sales User"
+    }
+  ],
+  "sort_field": "event_date",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "description": "记录客户服务开通、流失、续约、升级等生命周期事件。",
+  "title_field": "customer_name"
+}

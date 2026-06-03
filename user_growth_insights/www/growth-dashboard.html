@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <title>客户服务增长看板 - 投屏</title>
+    <link rel="stylesheet" href="/assets/user_growth_insights/css/growth_dashboard.css?v=20260604-no-trend-line">
+</head>
+<body class="ugi-public-body">
+    <div class="ugi-public-root">
+        <div class="ugi-screen ugi-screen-public">
+            <header class="ugi-status-island motion-enter" style="--i:0">
+                <div>
+                    <span class="ugi-kicker">增长运营投屏</span>
+                    <h1>客户服务增长看板</h1>
+                </div>
+                <div class="ugi-status-meta">
+                    <span data-field="range">近 12 个月</span>
+                    <span data-field="last_updated">--</span>
+                    <span data-field="health" role="status" aria-live="polite">同步中</span>
+                </div>
+            </header>
+
+            <main class="ugi-layout">
+                <section class="ugi-panel ugi-kpi-panel motion-enter" style="--i:1">
+                    <div class="ugi-section-head">
+                        <span>运营概览</span>
+                        <small data-field="last_updated">--</small>
+                    </div>
+                    <div class="ugi-kpi-grid">
+                        <div class="ugi-metric"><span>在服客户</span><strong data-field="current_customers">0</strong></div>
+                        <div class="ugi-metric"><span>新增服务</span><strong data-field="total_new">0</strong></div>
+                        <div class="ugi-metric"><span>流失服务</span><strong data-field="total_churn">0</strong></div>
+                        <div class="ugi-metric"><span>净 MRR</span><strong data-field="net_mrr">¥0</strong></div>
+                    </div>
+                </section>
+
+                <section class="ugi-panel ugi-trend-panel motion-enter" style="--i:2">
+                    <div class="ugi-section-head"><span>增长趋势</span><small>月度新增与流失对比</small></div>
+                    <div class="ugi-chart-viewport">
+                        <div class="ugi-pulse-bars" data-field="trend"></div>
+                    </div>
+                </section>
+
+                <section class="ugi-panel ugi-risk-panel motion-enter" style="--i:3">
+                    <div class="ugi-section-head"><span>关注事项</span><small>需要运营跟进的变化</small></div>
+                    <div class="ugi-risk-list" data-field="risks"></div>
+                </section>
+
+                <section class="ugi-panel ugi-industry-panel motion-enter" style="--i:4">
+                    <div class="ugi-section-head"><span>行业分布</span><small>净增长</small></div>
+                    <div class="ugi-bars" data-field="industries"></div>
+                </section>
+
+                <section class="ugi-panel ugi-map-panel motion-enter" style="--i:5">
+                    <div class="ugi-section-head"><span>城市分布</span><small>净增长热度</small></div>
+                    <div class="ugi-region-map" data-field="city_map"></div>
+                </section>
+
+                <section class="ugi-panel ugi-region-panel motion-enter" style="--i:6">
+                    <div class="ugi-section-head"><span>区域表现</span><small>净增长</small></div>
+                    <div class="ugi-bars" data-field="regions"></div>
+                </section>
+
+                <section class="ugi-panel ugi-mix-panel motion-enter" style="--i:7">
+                    <div class="ugi-section-head"><span>套餐结构</span><small>净 MRR 占比</small></div>
+                    <div class="ugi-donut-wrap">
+                        <div class="ugi-donut" data-field="plan_donut"></div>
+                        <div class="ugi-donut-list" data-field="plan_mix"></div>
+                    </div>
+                </section>
+
+                <section class="ugi-panel ugi-channel-panel motion-enter" style="--i:8">
+                    <div class="ugi-section-head"><span>渠道效率</span><small>新增服务</small></div>
+                    <div class="ugi-bars" data-field="channels"></div>
+                </section>
+
+                <section class="ugi-panel ugi-operations-panel motion-enter" style="--i:9">
+                    <div class="ugi-section-head"><span>流失归因</span><small>集中度分析</small></div>
+                    <div class="ugi-bars" data-field="loss_reasons"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const ugiState = { isPolling: true, pollTimer: null };
+        const apiUrl = "/api/method/user_growth_insights.user_growth_insights.page.user_growth_dashboard.user_growth_dashboard.get_public_demo_dashboard_data";
+
+        async function loadDashboard(manual = false) {
+            const screen = document.querySelector(".ugi-screen");
+            screen.classList.add("is-syncing");
+            setHealth(manual ? "正在刷新" : "同步中");
+            try {
+                const response = await fetch(apiUrl, { credentials: "same-origin" });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                const result = await response.json();
+                renderDashboard(result.message || {});
+                screen.classList.remove("is-syncing");
+            } catch (error) {
+                setHealth("刷新失败");
+                screen.classList.remove("is-syncing");
+            }
+        }
+
+        function renderDashboard(data) {
+            const metrics = data.metrics || {};
+            const range = data.range || {};
+            const status = data.status || {};
+            text("range", `${range.from_date || "--"} 至 ${range.to_date || "--"}`);
+            text("environment", data.environment === "production" ? "生产数据" : "经营样本");
+            text("last_updated", `最近更新 ${formatTime(data.last_updated)}`);
+            setHealth(status.state === "empty" ? "暂无记录" : "已同步");
+            metric("current_customers", formatNumber(metrics.current_customers));
+            metric("total_new", formatNumber(metrics.total_new, true));
+            metric("total_churn", formatNumber(metrics.total_churn));
+            metric("net_mrr", formatCurrency(metrics.net_mrr));
+            renderTrend(data.trend || []);
+            const cityData = (data.breakdowns?.cities && data.breakdowns.cities.length > 0)
+                ? data.breakdowns.cities
+                : data.breakdowns?.regions || [];
+            renderRegionMap(cityData);
+            renderBars("regions", data.breakdowns?.regions || [], "net");
+            renderBars("channels", data.breakdowns?.channels || [], "new");
+            renderBars("loss_reasons", data.breakdowns?.loss_reasons || [], "value");
+            renderBars("industries", data.breakdowns?.industries || [], "net");
+            renderPlanMix(data.breakdowns?.plans || []);
+            renderRisks(data.risks || []);
+        }
+
+        function renderTrend(trend) {
+            const visibleTrend = trend.slice(-12);
+            const max = Math.max(...visibleTrend.map((item) => Math.max(item.new, item.churn, Math.abs(item.net))), 1);
+            const bars = visibleTrend.map((item, index) => {
+                const newHeight = Math.max((item.new / max) * 46, 3);
+                const churnHeight = Math.max((item.churn / max) * 46, 3);
+                const netClass = item.net >= 0 ? "is-positive" : "is-negative";
+                const title = `${item.month}：新增 ${formatNumber(item.new)}，流失 ${formatNumber(item.churn)}，净变化 ${formatNumber(item.net, true)}`;
+                return `<div class="ugi-pulse" style="--i:${index}" title="${escapeHtml(title)}"><div class="ugi-pulse-axis"><span class="ugi-pulse-new" style="height:${newHeight}%"></span><span class="ugi-pulse-churn" style="height:${churnHeight}%"></span></div><strong class="${netClass}">${formatNumber(item.net, true)}</strong><small>${escapeHtml(item.month.slice(5))}</small></div>`;
+            }).join("");
+            html("trend", bars || emptyState("还没有足够的趋势记录"));
+        }
+
+        function renderBars(field, items, valueField) {
+            const max = Math.max(...items.map((item) => Math.abs(Number(item[valueField] || 0))), 1);
+            html(field, items.slice(0, 6).map((item, index) => {
+                const value = Number(item[valueField] || 0);
+                const width = Math.max(Math.abs(value) / max * 100, 4);
+                return `<div class="ugi-bar-row" style="--i:${index}"><span title="${escapeHtml(item.name || "--")}">${escapeHtml(item.name || "--")}</span><div><i class="${value < 0 ? "is-negative" : ""}" style="width:${width}%"></i></div><em>${formatNumber(value, true)}</em></div>`;
+            }).join("") || emptyState("还没有区域维度记录"));
+        }
+
+        function renderRank(field, items, valueField, formatter) {
+            html(field, items.slice(0, 6).map((item, index) => `<div class="ugi-rank" style="--i:${index}"><span>${String(index + 1).padStart(2, "0")}</span><strong title="${escapeHtml(item.name || "--")}">${escapeHtml(item.name || "--")}</strong><em>${formatter(Number(item[valueField] || 0), true)}</em></div>`).join("") || emptyState("暂无可展示记录"));
+        }
+
+        function renderRegionMap(items) {
+            const max = Math.max(...items.map((item) => Math.abs(Number(item.net || 0))), 1);
+            html("city_map", items.slice(0, 6).map((item, index) => {
+                const value = Number(item.net || 0);
+                const size = 42 + Math.abs(value) / max * 42;
+                return `<div class="ugi-region-bubble ${value < 0 ? "is-negative" : ""}" style="--i:${index}; --size:${size}px"><strong>${escapeHtml(item.name || "--")}</strong><span>${formatNumber(value, true)}</span></div>`;
+            }).join("") || emptyState("还没有区域分布数据"));
+        }
+
+        function renderPlanMix(items) {
+            const positives = items.slice(0, 4).map((item) => ({ ...item, value: Math.max(Number(item.net_mrr || 0), 0) }));
+            const total = positives.reduce((sum, item) => sum + item.value, 0) || 1;
+            let offset = 0;
+            const colors = ["#2563eb", "#3b82f6", "#60a5fa", "#93c5fd"];
+            const stops = positives.map((item, index) => {
+                const start = offset;
+                const pct = item.value / total * 100;
+                offset += pct;
+                return `${colors[index % colors.length]} ${start}% ${offset}%`;
+            }).join(", ");
+            const leader = positives[0] || {};
+            const leaderPct = ((leader.value || 0) / total) * 100;
+            const donut = document.querySelector('[data-field="plan_donut"]');
+            donut.style.setProperty("--donut", stops || "#e5eaf2 0 100%");
+            donut.innerHTML = `<strong>${escapeHtml(leader.name || "--")}</strong><span>${leaderPct.toFixed(0)}%</span><small>主力套餐</small>`;
+            html("plan_mix", positives.map((item, index) => {
+                const pct = item.value / total * 100;
+                const color = colors[index % colors.length];
+                return `<div class="ugi-mix-row" style="--color:${color}; --share:${pct.toFixed(2)}%; --i:${index}">
+                    <i></i>
+                    <div>
+                        <span>${escapeHtml(item.name || "--")}</span>
+                        <b>${formatCurrency(item.value || 0)}</b>
+                        <div class="ugi-mix-track"><em></em></div>
+                    </div>
+                    <strong>${pct.toFixed(0)}%</strong>
+                </div>`;
+            }).join("") || emptyState("暂无套餐结构数据"));
+        }
+
+        function renderRisks(risks) {
+            html("risks", risks.map((risk, index) => `<article class="ugi-risk is-${risk.level || "warning"}" style="--i:${index}"><strong>${escapeHtml(risk.title || "关注事项")}</strong><p>${escapeHtml(risk.detail || "")}</p><small>${escapeHtml(risk.action || "")}</small></article>`).join("") || emptyState("目前没有需要特别处理的事项"));
+        }
+
+        function renderEvents(events) {
+            html("events", events.map((event, index) => `<div class="ugi-event is-${isChurnEvent(event.event_type) ? "churn" : "new"}" style="--i:${index}"><span>${escapeHtml(String(event.event_date || "--"))}</span><strong title="${escapeHtml(event.customer_name || "--")}">${escapeHtml(event.customer_name || "--")}</strong><em>${escapeHtml(event.event_type_label || formatEventType(event.event_type) || "--")}</em><small>${escapeHtml(`${event.region || "--"} / ${event.plan || "--"} / ${formatCurrency(event.mrr)}`)}</small></div>`).join("") || emptyState("还没有服务变更记录"));
+        }
+
+        function metric(field, value) {
+            const node = document.querySelector(`[data-field="${field}"]`);
+            node.classList.add("is-updating");
+            node.textContent = value;
+            window.setTimeout(() => node.classList.remove("is-updating"), 240);
+        }
+
+        function text(field, value) {
+            const el = document.querySelector(`[data-field="${field}"]`);
+            if (el) el.textContent = value;
+        }
+
+        function html(field, value) {
+            const el = document.querySelector(`[data-field="${field}"]`);
+            if (!el) return;
+
+            // Security: Clear existing content first
+            el.textContent = '';
+
+            // Parse HTML in a safe container
+            const template = document.createElement('template');
+            template.innerHTML = value;
+
+            // Sanitize: Remove script tags and event handlers
+            const fragment = template.content;
+            const scripts = fragment.querySelectorAll('script');
+            scripts.forEach(script => script.remove());
+
+            // Remove event handler attributes
+            const allElements = fragment.querySelectorAll('*');
+            allElements.forEach(element => {
+                Array.from(element.attributes).forEach(attr => {
+                    if (attr.name.startsWith('on')) {
+                        element.removeAttribute(attr.name);
+                    }
+                });
+            });
+
+            el.appendChild(fragment);
+        }
+
+        function setHealth(value) {
+            text("health", value);
+        }
+
+        function emptyState(value) {
+            const div = document.createElement('div');
+            div.className = 'ugi-empty';
+            div.textContent = value;
+            return div.outerHTML;
+        }
+
+        function htmlNode(tag, className, value) {
+            const node = document.createElement(tag);
+            node.className = className;
+            node.textContent = value;
+            return node;
+        }
+
+        function formatNumber(value, signed = false) {
+            const number = Number(value || 0);
+            return `${signed && number > 0 ? "+" : ""}${number.toLocaleString("zh-CN", { maximumFractionDigits: 1 })}`;
+        }
+
+        function formatCurrency(value) {
+            const number = Number(value || 0);
+            const prefix = number > 0 ? "+" : number < 0 ? "-" : "";
+            return `${prefix}¥${Math.abs(number).toLocaleString("zh-CN", { maximumFractionDigits: 0 })}`;
+        }
+
+        function formatTime(value) {
+            return value ? String(value).slice(0, 19) : "--";
+        }
+
+        function formatEventType(value) {
+            return { Activation: "开通", Churn: "流失", Reactivation: "重新开通", Renewal: "续约", Upgrade: "升级", Downgrade: "降级" }[value] || value;
+        }
+
+        function isChurnEvent(value) {
+            return ["Churn", "Downgrade", "流失", "降级"].includes(value);
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char]));
+        }
+
+        loadDashboard();
+        ugiState.pollTimer = window.setInterval(() => {
+            if (ugiState.isPolling) {
+                loadDashboard();
+            }
+        }, 60000);
+    </script>
+</body>
+</html>
